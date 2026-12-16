@@ -23,6 +23,10 @@ const url = computed(() => {
       `https://www.epidemicsound.com/track/${track.value.publicSlug}`;
 })
 
+const copyLink = () => {
+  navigator.clipboard.writeText(window.location.href);
+};
+
 onMounted(() => {
   const trackId = route.params.id;
   fetchTrack(trackId);
@@ -54,7 +58,7 @@ onMounted(() => {
                     d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
             </svg>
           </a>
-          <button class="h-1/3 empty-btn" type="button">
+          <button class="h-1/3 empty-btn" type="button" @click="copyLink">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
             </svg>
@@ -66,7 +70,7 @@ onMounted(() => {
     </div>
     
     <div class="h-14 w-full bg-gradient">
-      <div class="content-center relative cursor-pointer flex-grow hidden min-[900px]:flex" @click="handleWaveformClick">
+      <div class="content-center relative flex-grow hidden min-[900px]:flex">
 <!--        <span v-if="playProgress !== null" class="h-full absolute z-10 w-px bg-white top-0 left-0 smooth-move" :style="`left: ${playProgress * 100}%;`"></span>-->
         <Waveform :waveform-url="track.stems.full.waveformUrl"/>
       </div>

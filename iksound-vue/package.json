@@ -6,6 +6,7 @@
   "homepage": "https://ikno-the-box-guy.github.io/IkSound/",
   "scripts": {
     "dev": "vite",
+    "proxy": "node scripts/cors-proxy.js",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",

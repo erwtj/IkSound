@@ -63,11 +63,9 @@ const props = defineProps(
 const emit = defineEmits(['play', 'pause', 'playAt']);
 
 const url = computed(() => {
-  if (!props.track.value) return '';
-  
-  return props.track.value.isSfx ?
-      `https://www.epidemicsound.com/sound-effects/tracks/${props.track.value.kosmosId}` :
-      `https://www.epidemicsound.com/track/${props.track.value.publicSlug}`;
+  return props.track.isSfx ?
+      `https://www.epidemicsound.com/sound-effects/tracks/${props.track.kosmosId}` :
+      `https://www.epidemicsound.com/track/${props.track.publicSlug}`;
 })
 
 const play = () => {
