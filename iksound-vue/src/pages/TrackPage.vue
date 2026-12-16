@@ -48,7 +48,7 @@ function fetchTrack(trackId) {
 const url = computed(() => {
   return track.value.isSfx ?
       `https://www.epidemicsound.com/sound-effects/tracks/${track.value.kosmosId}` :
-      `https://www.epidemicsound.com/track/${track.value.publicSlug}`;
+      `https://www.epidemicsound.com/music/tracks/${track.value.kosmosId}`;
 })
 
 const playing = computed(() => player.playing && player.trackId === track.value.id);
@@ -82,7 +82,9 @@ const tagLists = computed(() => [
 ].filter((list) => list.tags.length > 0));
 
 const copyLink = () => {
-  navigator.clipboard.writeText(window.location.href);
+  navigator.clipboard.writeText(window.location.href).catch((err) => {
+    console.error("Could not copy text: ", err);
+  });
 };
 
 onMounted(() => {
@@ -195,36 +197,11 @@ onMounted(() => {
 </template>
 
 <style scoped>
-@property --gradient-end {
-  syntax: '<color>';
-  initial-value: #212529;
-  inherits: false;
-}
-
 .chip {
   @apply rounded-full px-2.5 py-0.5 bg-white bg-opacity-5;
 }
 
-.empty-btn {
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  outline: inherit;
-  align-content: center;
-  text-align-last: center;
-  place-items: center;
-  aspect-ratio: 1;
-
-  padding: 0.75rem;
-}
-
 .empty-btn:hover {
-  background-color: #282828;
-}
-
-.empty-btn:active {
-  background-color: #3b3b3b;
+  background: #181b1e;
 }
 </style>
