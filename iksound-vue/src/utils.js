@@ -1,5 +1,10 @@
 ﻿import corsProxy from "./corsSetting.js";
 
+export const formatTime = (seconds) => {
+    const whole = Math.floor(seconds);
+    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+};
+
 export const download = (track) => {
     fetch(corsProxy.value + track.stems.full.lqMp3Url)
         .then(response => response.blob())

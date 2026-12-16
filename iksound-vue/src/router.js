@@ -6,6 +6,7 @@ import MusicPage from "./pages/search/MusicPage.vue";
 import SearchPage from "./pages/search/SearchPage.vue";
 import CorsInfoPage from "./pages/CorsInfoPage.vue";
 import TrackPage from "./pages/TrackPage.vue";
+import {stop} from "./player.js";
 
 const routes = [
     { path: '/', component: HomePage },
@@ -20,6 +21,10 @@ const routes = [
 const router = createRouter({
     history: createWebHashHistory(import.meta.env.BASE_URL + "/#/"),
     routes,
+    scrollBehavior: (to, from, savedPosition) => savedPosition ?? {top: 0},
 })
+
+// Sound stops when you leave the page
+router.afterEach(stop)
 
 export default router

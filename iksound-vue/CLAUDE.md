@@ -48,9 +48,9 @@ The browser cannot call Epidemic directly, so requests go through a user-configu
 
 `MusicPage.vue` and `SoundsPage.vue` fetch a flat tag list, nest it with `buildTagTree` (`src/tags.js`) and render links into `/search` through the recursive `TagItem.vue`.
 
-`SearchPage.vue` owns playback: one `<audio>` element, the playing track, progress and infinite scroll. `TrackListItem.vue` is presentational and emits `play`, `pause` and `playAt`. `AudioPlayer.vue` is not used anywhere.
+`src/player.js` owns playback: a single `Audio` element and a reactive `player` state (`trackId`, `playing`, `progress`), so only one track can play. Use `toggle(track)` and `playAt(track, at)`; `WaveformPlayer.vue` draws the waveform with progress and click-to-seek. `router.afterEach` stops playback on navigation.
 
-`TrackPage.vue` is unfinished ("Coming soon...").
+`SearchPage.vue` handles loading and infinite scroll for `TrackListItem.vue` rows. `TrackPage.vue` shows one track.
 
 ### External dependency
 

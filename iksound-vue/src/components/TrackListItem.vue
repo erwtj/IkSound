@@ -1,15 +1,11 @@
 ﻿<script setup>
-import {computed, watch} from "vue";
-import AudioPlayer from "./AudioPlayer.vue";
-import Waveform from "./Waveform.vue";
-import corsProxy from "../corsSetting.js";
-import router from "../router.js";
-import {download} from "../utils.js";
+import {computed} from "vue";
+import WaveformPlayer from "./WaveformPlayer.vue";
+import {player, toggle} from "../player.js";
+import {download, formatTime} from "../utils.js";
 
 const props = defineProps(
     {
-      playProgress: Number | null,
-      playing: Boolean,
       track: {
         id: Number,
         kosmosId: String,
@@ -60,37 +56,24 @@ const props = defineProps(
     }
 );
 
-const emit = defineEmits(['play', 'pause', 'playAt']);
-
 const url = computed(() => {
   return props.track.isSfx ?
       `https://www.epidemicsound.com/sound-effects/tracks/${props.track.kosmosId}` :
       `https://www.epidemicsound.com/track/${props.track.publicSlug}`;
 })
 
-const play = () => {
-  if (props.playing) {
-    emit('pause');
-  } else {
-    emit('play');
-  }
-};
+const playing = computed(() => player.playing && player.trackId === props.track.id);
 
 const moods = computed(() =>
     props.track.moods.map(mood => mood.displayTag).join(', ')
 );
-
-const handleWaveformClick = (e) => {
-  const at = e.offsetX / e.target.offsetWidth;
-  emit('playAt', at);
-}
 </script>
 
 <template>
   <div class="bg-gradient bg-gradient-hover h-14 w-auto flex flex-row fade-in lg:gap-2 group overflow-hidden">
     <div class="flex gap-2 items-center h-14 overflow-hidden">
       <div class="inline size-14 cursor-pointer">
-        <div class="audio-control hidden group-hover:block" @click="play">
+        <div class="audio-control hidden group-hover:block" @click="toggle(track)">
           <svg v-if="!playing" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                stroke="currentColor" class="size-6">
             <path stroke-linecap="round" stroke-linejoin="round"
@@ -104,7 +87,7 @@ const handleWaveformClick = (e) => {
         <img class="size-14 max-w-fit" :src="track.coverArt.baseUrl + track.coverArt.sizes.XS" :alt="track.title"/>
       </div>
       <div class="flex-col overflow-hidden 2xl:w-80 xl:w-64 w-32 max-sm:w-64 flex mr-2">
-        <RouterLink class="clickable-link truncate" :to="`track/${track.publicSlug}`">{{ track.title }}</RouterLink>
+        <RouterLink class="clickable-link truncate" :to="`/track/${track.publicSlug}`">{{ track.title }}</RouterLink>
         <a v-if="track.creatives.mainArtists && track.creatives.mainArtists.length > 0"
            class="clickable-link truncate text-sm text-secondary"
            target="_blank"
@@ -114,19 +97,16 @@ const handleWaveformClick = (e) => {
       </div>
     </div>
 
-    <div class="content-center h-14 relative cursor-pointer flex-grow hidden min-[900px]:flex" @click="handleWaveformClick">
-      <span v-if="playProgress !== null" class="h-full absolute z-10 w-px bg-white top-0 left-0 smooth-move" :style="`left: ${playProgress * 100}%;`"></span>
-      <Waveform :waveform-url="track.stems.full.waveformUrl"/>
-    </div>
+    <WaveformPlayer :track="track" class="content-center h-14 flex-grow hidden min-[900px]:flex"/>
 
     <div class="text-secondary content-center hidden lg:block">
       <span class="text-sm">
-        {{ Math.floor(track.length / 60) }}:{{track.length % 60 < 10 ? '0' : '' }}{{ track.length % 60 }}
+        {{ formatTime(track.length) }}
       </span>
     </div>
 
     <div class="content-center overflow-hidden w-32 text-secondary text-sm xl:ms-10 mx-4 hidden min-[801px]:block max-[900px]:ms-auto">
-      <RouterLink v-if="track.genres[0]" class="clickable-link w-full block truncate" :to="`search?genre=${track.genres[0].slug}&sfx=${track.isSfx}`">{{ track.genres[0].displayTag }}</RouterLink>
+      <RouterLink v-if="track.genres[0]" class="clickable-link w-full block truncate" :to="`/search?genre=${track.genres[0].slug}&sfx=${track.isSfx}`">{{ track.genres[0].displayTag }}</RouterLink>
       <span v-else class="w-full fs-7 d-block fst-italic">No genre</span>
       <span v-if="!track.isSfx" class="w-full fs-7 block truncate">{{ moods }}</span>
     </div>

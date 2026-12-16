@@ -8,18 +8,12 @@ import TrackComponent from "../../components/TrackListItem.vue";
 const route = useRoute();
 
 const tracks = ref([]);
-const playingTrack = ref(null);
-const audio = ref();
-const playing = ref(false);
-const progress = ref(0);
 const page = ref(1);
 const loading = ref(false);
 const totalPages = ref(-1);
 const totalHits = ref(-1);
 const headGenre = ref('');
 const subGenre = ref('');
-
-let animationFrameId;
 
 const loadTracks = async (page) => {
   loading.value = true;
@@ -57,66 +51,6 @@ const loadTracks = async (page) => {
   });
 }
 
-const playTrack = (track) => {
-  playingTrack.value = track;
-  
-  if (audio.value) {
-    if (audio.value.src === track.stems.full.lqMp3Url) {
-      audio.value.play();
-      playing.value = true;
-    } else {
-      audio.value.src = track.stems.full.lqMp3Url;
-
-      audio.value.currentTime = 0;
-      progress.value = 0;
-      audio.value.play();
-      playing.value = true;
-    }
-    
-    updateProgress();
-  }
-}
-
-const playAt = (track, at) => {
-  if (audio.value) {
-    progress.value = at;
-    audio.value.src = track.stems.full.lqMp3Url;
-    audio.value.play();
-
-    audio.value.currentTime = at * track.durationMs / 1000;
-    playing.value = true;
-    playingTrack.value = track;
-    updateProgress();
-  }
-}
-
-const pauseTrack = () => {
-  if (audio.value) {
-    audio.value.pause();
-    playing.value = false;
-    stopProgress();
-  }
-}
-
-const updateProgress = () => {
-  if (!audio.value || audio.value.paused) return;
-
-  
-  if (!isNaN(audio.value.duration))
-    progress.value = audio.value.currentTime / audio.value.duration || 0;
-  
-  animationFrameId = requestAnimationFrame(updateProgress);
-};
-
-const stopProgress = () => {
-  cancelAnimationFrame(animationFrameId);
-};
-
-const onEnded = () => {
-  playing.value = false;
-  stopProgress();
-}
-
 const handleScroll = (e) => {
   const scrollPosition = document.documentElement.scrollTop || document.body.scrollTop;
   const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
@@ -143,25 +77,15 @@ const isSfx = computed(() => {
 onMounted(() => {
   loadTracks(page.value);
 
-  audio.value.addEventListener('play', updateProgress);
-  audio.value.addEventListener('pause', stopProgress);
-  audio.value.addEventListener('ended', onEnded);
-  
   document.onscroll = handleScroll;
 });
 
 onBeforeUnmount(() => {
-  stopProgress();
-  audio.value.removeEventListener('play', updateProgress);
-  audio.value.removeEventListener('pause', stopProgress);
-  audio.value.removeEventListener('ended', onEnded);
-  
   document.onscroll = null;
 });
 </script>
 
 <template>
-<audio ref="audio"/>
 <div class="2xl:px-16">
 
   <h1 v-if="route.query.genre && headGenre" class="fade-in text-secondary !text-lg my-2">
@@ -188,7 +112,7 @@ onBeforeUnmount(() => {
   
   <ul class="flex flex-col gap-2">
     <li v-for="track in tracks" :key="track.id">
-      <TrackComponent :track="track" @play="playTrack(track)" @pause="pauseTrack" @play-at="(at) => playAt(track, at)" :play-progress="playingTrack === track ? progress : null" :playing="playingTrack === track && playing"/>
+      <TrackComponent :track="track"/>
     </li>
   </ul>
   
