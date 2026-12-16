@@ -18,7 +18,7 @@ npm run dev       # Vite dev server, served under /IkSound/
 npm run proxy     # local CORS proxy; set http://localhost:8787/ in the sidebar box
 npm run build     # output in dist/
 npm run preview   # serve the built output
-npm run deploy    # builds, then publishes dist/ to GitHub Pages
+# deploy: every push to main publishes to GitHub Pages (../.github/workflows/deploy.yml)
 ```
 
 There is no test runner, linter or type checker, so `npm run build` and checking in the browser are the only verification.
