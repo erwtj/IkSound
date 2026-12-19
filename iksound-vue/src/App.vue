@@ -13,7 +13,7 @@ const route = useRoute();
 
     <main class="flex-1">
       <div class="bg-black bg-opacity-20 justify-between sm:justify-end h-14 flex items-center px-4 sticky top-0 z-10">
-        <a href="https://github.com/ikno-the-box-guy/IkSound" target="_blank" class="text-blue-500 hover:underline">About</a>
+        <a href="https://github.com/erwtj/IkSound" target="_blank" class="text-blue-500 hover:underline">About</a>
       </div>
 
       <article class="py-4 ps-4 pe-0 lg:px-6">

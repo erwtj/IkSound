@@ -51,7 +51,3 @@ The browser cannot call Epidemic directly, so requests go through a user-configu
 `src/player.js` owns playback: a single `Audio` element and a reactive `player` state (`trackId`, `playing`, `progress`), so only one track can play. Use `toggle(track)` and `playAt(track, at)`; `WaveformPlayer.vue` draws the waveform with progress and click-to-seek. `router.afterEach` stops playback on navigation.
 
 `SearchPage.vue` handles loading and infinite scroll for `TrackListItem.vue` rows. `TrackPage.vue` shows one track.
-
-### External dependency
-
-`Waveform.vue` imports `waveform-data` from a jsDelivr URL, not from `node_modules`.

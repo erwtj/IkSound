@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://ikno-the-box-guy.github.io/IkSound/",
+  "homepage": "https://erwtj.github.io/IkSound/",
   "scripts": {
     "dev": "vite",
     "proxy": "node scripts/cors-proxy.js",
@@ -16,7 +16,8 @@
     "@vueuse/core": "^12.0.0",
     "axios": "^1.7.8",
     "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "waveform-data": "^4.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",

@@ -1,6 +1,6 @@
 ﻿<script setup>
 import {onMounted, ref} from "vue";
-import WaveformData from "https://cdn.jsdelivr.net/npm/waveform-data@4.5.0/dist/waveform-data.esm.min.js";
+import WaveformData from "waveform-data";
 
 const props = defineProps({
   waveformUrl: String

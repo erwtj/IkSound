@@ -12,4 +12,4 @@ You could also download the preview audio on the official Epidemic Sound website
 ## Contact
 Feel free to contact me at iknobox@gmail.com!
 
-[IkSound](https://ikno-the-box-guy.github.io/IkSound/) - [Epidemic](https://www.epidemicsound.com/)
+[IkSound](https://erwtj.github.io/IkSound/) - [Epidemic](https://www.epidemicsound.com/)
